@@ -22,6 +22,7 @@ repositório é público. Mudança no back-end entra nos dois arquivos.
 |---|---|
 | `painel-casa.html` | Página única (HTML + CSS + JS inline) aberta no Safari do iPad. Hospedagem prevista: GitHub Pages. |
 | `Code.gs` | Backend em Google Apps Script, publicado como App da Web. Entrega eventos da agenda e fotos do Drive em JSON. |
+| `appsscript.json` | Manifesto do Apps Script: fuso, permissões só de leitura e configuração do App da Web. |
 | `previa-painel.png` | Captura da versão atual com dados fictícios. |
 
 ## Restrição principal: Safari do iOS 15
@@ -58,6 +59,9 @@ iPad (Safari 15) ──fetch──► Apps Script /exec?key=…            → {
 - **Agenda:** `CalendarApp`, IDs listados em `CONFIG.CALENDARIOS`. Hoje só a agenda **Família**. O ID real fica só em `implantacao/Code.gs`; no `Code.gs` público vai um texto de exemplo. Eventos de dia inteiro vêm com `dataIni`/`dataFim` (yyyy-MM-dd, último dia inclusivo); eventos com horário vêm com `inicio`/`fim` em ms desde a época.
 - **Fotos:** pasta do Drive (`CONFIG.PASTA_FOTOS`). O script valida se o arquivo pertence à pasta e busca a miniatura do Drive (`drive.google.com/thumbnail?id=…&sz=w1600`) com o token OAuth. Se a miniatura falhar, envia o original desde que tenha até 3 MB. O Google Fotos foi descartado porque a API não permite mais ler o álbum de apps externos.
 - **Tempo:** Open-Meteo com `current` (temperatura, sensação, umidade, código WMO, vento, `is_day`) e `daily` com 5 dias (código, máx/mín, probabilidade de chuva). Os códigos WMO são traduzidos na função `wmo()`, que devolve emoji + descrição em PT-BR.
+- **Permissões:** o `appsscript.json` declara só `calendar.readonly`, `drive.readonly` e
+  `script.external_request`. Sem ele, o Apps Script deduz as permissões do código e pede a Agenda
+  com escrita. Código novo que precise de outra permissão quebra até o escopo entrar no manifesto.
 - **Segurança:** o App da Web roda como "Executar como: Eu / Qualquer pessoa", protegido por `CONFIG.CHAVE` no parâmetro `key`. URL e chave **não ficam no HTML**: são digitadas uma vez no iPad e salvas no `localStorage` (`casa_cfg`). Por isso o HTML pode ficar num repositório público.
 - **Escopo deliberado:** as agendas do trabalho ficam fora, porque o iOS 15 só recebe correções de segurança pontuais e o aparelho fica ligado o tempo todo num lugar comum da casa. Manter assim.
 
@@ -75,7 +79,7 @@ iPad (Safari 15) ──fetch──► Apps Script /exec?key=…            → {
 ## Implantação
 
 1. Drive: criar a pasta de fotos e copiar o ID dela.
-2. script.google.com: novo projeto → colar `Code.gs` → preencher `CHAVE` e `PASTA_FOTOS` → fuso **America/Boa_Vista** → executar `testar()` para autorizar.
+2. script.google.com: novo projeto → colar `Code.gs` (a cópia de `implantacao/`) → mostrar o manifesto nas configurações e colar o `appsscript.json` → executar `testar()` para autorizar.
 3. Implantar → App da Web (Executar como: Eu · Qualquer pessoa) → copiar a URL `/exec`. A cada mudança no código: Gerenciar implantações → Nova versão (a URL continua a mesma).
 4. Publicar `painel-casa.html` no GitHub Pages.
 5. iPad: Safari → Adicionar à Tela de Início → ⚙︎ → colar URL + chave. Bloqueio Automático em "Nunca" e Acesso Guiado ligado.

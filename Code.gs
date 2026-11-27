@@ -5,7 +5,10 @@
  * Instalação (uma vez só):
  * 1. Acesse script.google.com → Novo projeto → apague o conteúdo e cole este arquivo.
  * 2. Preencha o CONFIG abaixo (chave secreta e ID da pasta de fotos).
- * 3. Configurações do projeto (engrenagem) → Fuso horário: America/Boa_Vista.
+ * 3. Configurações do projeto (engrenagem) → marque "Mostrar o arquivo de manifesto
+ *    appsscript.json" → no editor, troque o conteúdo do appsscript.json pelo arquivo de
+ *    mesmo nome do repositório. Ele fixa o fuso America/Boa_Vista e limita as permissões a
+ *    somente leitura (Agenda e Drive) mais o acesso externo para buscar a miniatura.
  * 4. Implantar → Nova implantação → tipo "App da Web"
  *      Executar como: Eu   |   Quem pode acessar: Qualquer pessoa
  *    Autorize o acesso quando o Google pedir e copie a URL que termina em /exec.
