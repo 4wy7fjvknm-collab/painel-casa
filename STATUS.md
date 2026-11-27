@@ -35,8 +35,10 @@ Atualizado em 27/11/2026.
 8. [x] Permissões só de leitura (27/11/2026): `appsscript.json` com `calendar.readonly`,
    `drive.readonly` e `script.external_request`; acesso antigo revogado, `testar()` reautorizado e
    nova versão publicada. `curl` depois disso: chave ausente recusada, 7 fotos listadas e foto
-   entregue. **Falta provar a leitura da agenda com um evento**, porque a Família está vazia até
-   06/12 e o código ignora em silêncio uma agenda que não consegue abrir (`if (!cal) return`).
+   entregue. Leitura da agenda provada com o evento "Teste do painel" (28/11, 9h), criado pelo
+   conector: o script devolveu título, agenda Família, horário 09:00–09:30 e cor `#42D692`.
+   Ponto fraco que continua: o código ignora em silêncio uma agenda que não consegue abrir
+   (`if (!cal) return`); vale devolver isso como erro no `#status`.
 
 ## O que o iPad ensinou (27/11/2026)
 
