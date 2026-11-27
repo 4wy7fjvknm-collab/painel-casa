@@ -87,6 +87,9 @@
   .card .acoes { text-align: right; margin-top: 18px; }
   .card button { background: #21262d; color: #fff; border: 1px solid #2a313c; border-radius: 8px; font-size: 16px; padding: 9px 16px; margin-left: 8px; }
   .card button.p { background: #2f81f7; border-color: #2f81f7; }
+  .card button { cursor: pointer; min-height: 44px; }
+  .card .msg { min-height: 18px; margin: 14px 0 0; font-size: 14px; color: #ff9b9b; }
+  .card .msg.ok { color: #8ee6a0; }
 </style>
 </head>
 <body>
@@ -114,7 +117,7 @@
 <div id="noite"><div id="noiteHora">--:--</div><div id="noiteInfo"></div></div>
 
 <div id="cfg">
-  <div class="card">
+  <form class="card" id="cForm" action="#" novalidate autocomplete="off">
     <h3>Configurar painel</h3>
     <p>Estes dados ficam salvos só neste aparelho.</p>
 
@@ -144,11 +147,12 @@
       <div><label for="cNoiteFim">até</label><select id="cNoiteFim"></select></div>
     </div>
 
+    <p id="cMsg" class="msg"></p>
     <div class="acoes">
-      <button id="cCancel">Cancelar</button>
-      <button id="cSalvar" class="p">Salvar</button>
+      <button id="cCancel" type="button">Cancelar</button>
+      <button id="cSalvar" type="submit" class="p">Salvar</button>
     </div>
-  </div>
+  </form>
 </div>
 
 <script>
@@ -398,15 +402,37 @@
   }
   $('bCfg').onclick = abrirCfg;
   $('cCancel').onclick = function () { $('cfg').className = ''; };
-  $('cSalvar').onclick = function () {
-    cfg.url = $('cUrl').value.trim(); cfg.chave = $('cKey').value.trim();
-    cfg.cidade = $('cCidade').value.trim() || PADRAO.cidade;
-    cfg.lat = $('cLat').value.trim().replace(',', '.') || PADRAO.lat;
-    cfg.lon = $('cLon').value.trim().replace(',', '.') || PADRAO.lon;
-    cfg.fotoSeg = parseInt($('cFotoSeg').value, 10) || 60;
-    cfg.noiteIni = parseInt($('cNoiteIni').value, 10); cfg.noiteFim = parseInt($('cNoiteFim').value, 10);
-    save('casa_cfg', cfg);
-    location.reload();
+
+  function msgCfg(texto, ok) { $('cMsg').textContent = texto; $('cMsg').className = ok ? 'msg ok' : 'msg'; }
+
+  // Salvar é um submit de formulário: funciona pelo botão e pela tecla "Ir" do teclado do iOS.
+  // Antes, um clique com o teclado aberto podia se perder quando o teclado fechava e a tela mudava.
+  $('cForm').onsubmit = function (ev) {
+    ev.preventDefault();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    var novo = {};
+    for (var k in cfg) novo[k] = cfg[k];
+    novo.url = $('cUrl').value.trim(); novo.chave = $('cKey').value.trim();
+    novo.cidade = $('cCidade').value.trim() || PADRAO.cidade;
+    novo.lat = $('cLat').value.trim().replace(',', '.') || PADRAO.lat;
+    novo.lon = $('cLon').value.trim().replace(',', '.') || PADRAO.lon;
+    novo.fotoSeg = parseInt($('cFotoSeg').value, 10) || 60;
+    novo.noiteIni = parseInt($('cNoiteIni').value, 10); novo.noiteFim = parseInt($('cNoiteFim').value, 10);
+
+    if (novo.url && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(novo.url)) { msgCfg('A URL precisa começar com https://script.google.com/ e terminar em /exec.'); return false; }
+    if (novo.url && !novo.chave) { msgCfg('Falta a chave secreta.'); return false; }
+
+    // grava e confere lendo de volta; o save() engole erros, então a conferência é que avisa
+    save('casa_cfg', novo);
+    var lido = load('casa_cfg', null);
+    if (!lido || lido.url !== novo.url || lido.chave !== novo.chave) {
+      msgCfg('Não foi possível salvar neste aparelho. Em Ajustes → Safari, desligue "Bloquear Todos os Cookies" e tente de novo.');
+      return false;
+    }
+    cfg = novo;
+    msgCfg('Salvo. Recarregando…', true);
+    setTimeout(function () { location.reload(); }, 400);
+    return false;
   };
 
   // ---------------- início ----------------
