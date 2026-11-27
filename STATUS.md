@@ -27,7 +27,8 @@ Atualizado em 26/11/2026.
    Sem chave ou com chave errada: `chave inválida`. Com a chave: 0 eventos (agenda vazia até
    06/12) e 7 fotos, resposta em cerca de 2,3 s. As 7 fotos vieram como miniatura JPEG de 1600 px
    de largura (119 KB a 1055 KB), em 2 a 4,5 s cada. Um ID fora da pasta é recusado (`não autorizado`).
-5. [ ] Criar o repositório no GitHub e ligar o GitHub Pages.
+5. [x] Criar o repositório no GitHub e ligar o GitHub Pages (26/11/2026). Painel em
+   https://4wy7fjvknm-collab.github.io/painel-casa/painel-casa.html (HTTP 200).
 6. [ ] Configurar o iPad (URL + chave, Bloqueio Automático e Acesso Guiado).
 
 ## Fora da forma comum (ainda)
