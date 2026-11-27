@@ -13,10 +13,9 @@ Atualizado em 26/11/2026.
 - Pasta movida de `~/Downloads` para `~/Claude/Code/painel-casa`. Repositório público
   `4wy7fjvknm-collab/painel-casa`, com commits no e-mail noreply do GitHub (config local).
   O `Code.gs` público e o `CLAUDE.md` foram limpos de e-mail e IDs antes do primeiro commit.
-- Chave do App da Web em `implantacao/chave.txt`, **trocada em 26/11/2026** porque a primeira
-  apareceu numa saída de comando. **Pendente:** colar o novo `implantacao/Code.gs` no
-  script.google.com e publicar como nova versão (Gerenciar implantações → editar → Nova versão),
-  senão a chave nova não vale. Depois, conferir de novo com `curl`.
+- Chave do App da Web em `implantacao/chave.txt`, trocada em 26/11/2026 porque a primeira
+  apareceu numa saída de comando. Nova versão publicada no Apps Script; `curl` confirmou que a
+  chave antiga é recusada e a nova entrega agenda e fotos.
 
 ## Em andamento: implantação real
 
