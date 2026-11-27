@@ -32,6 +32,12 @@ Atualizado em 27/11/2026.
    hora, tempo, agenda e fotos do Drive no iPad mini 4.
 7. [ ] Bloqueio Automático em "Nunca" e Acesso Guiado ligado (a cargo do Falcão).
 
+8. [x] Permissões só de leitura (27/11/2026): `appsscript.json` com `calendar.readonly`,
+   `drive.readonly` e `script.external_request`; acesso antigo revogado, `testar()` reautorizado e
+   nova versão publicada. `curl` depois disso: chave ausente recusada, 7 fotos listadas e foto
+   entregue. **Falta provar a leitura da agenda com um evento**, porque a Família está vazia até
+   06/12 e o código ignora em silêncio uma agenda que não consegue abrir (`if (!cal) return`).
+
 ## O que o iPad ensinou (27/11/2026)
 
 - No app da Tela de Início do iOS 15.8, `location.reload()` **não recarrega**. A configuração
@@ -51,8 +57,7 @@ Atualizado em 27/11/2026.
 
 - 3 das 7 fotos são verticais (1600×2133) e a tela horizontal mostra só a faixa do meio. Avaliar
   mostrar a foto inteira com fundo escuro nas laterais.
-- Limitar as permissões do Apps Script a somente leitura (`calendar.readonly`, `drive.readonly`)
-  no `appsscript.json`. Exige nova autorização e nova versão.
+
 
 ## Fora da forma comum (ainda)
 
