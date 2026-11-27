@@ -1,6 +1,6 @@
 # STATUS — Painel da Casa
 
-Atualizado em 26/11/2026.
+Atualizado em 27/11/2026.
 
 ## Onde parou
 
@@ -28,7 +28,31 @@ Atualizado em 26/11/2026.
    de largura (119 KB a 1055 KB), em 2 a 4,5 s cada. Um ID fora da pasta é recusado (`não autorizado`).
 5. [x] Criar o repositório no GitHub e ligar o GitHub Pages (26/11/2026). Painel em
    https://4wy7fjvknm-collab.github.io/painel-casa/painel-casa.html (HTTP 200).
-6. [ ] Configurar o iPad (URL + chave, Bloqueio Automático e Acesso Guiado).
+6. [x] Configurar URL e chave no iPad (27/11/2026). **Painel funcionando de ponta a ponta:**
+   hora, tempo, agenda e fotos do Drive no iPad mini 4.
+7. [ ] Bloqueio Automático em "Nunca" e Acesso Guiado ligado (a cargo do Falcão).
+
+## O que o iPad ensinou (27/11/2026)
+
+- No app da Tela de Início do iOS 15.8, `location.reload()` **não recarrega**. A configuração
+  passou a valer na hora, sem recarga (commit `ade3764`). O reload diário das 3h agora usa
+  `location.replace(pathname + '?r=…')`. **Ainda não verificado no iPad:** conferir num dia
+  seguinte se o painel recarregou de madrugada (o `inicio` da página muda; um jeito simples é
+  reparar se a ordem das fotos recomeçou).
+- Voltar à Tela de Início não fecha o app: a mesma página com o código antigo continua na
+  memória. Para pegar versão nova, fechar pelo seletor de apps.
+- O texto de exemplo do campo URL parecia uma URL de verdade e o painel aceitava salvar vazio.
+  Agora URL e chave são obrigatórias e a confirmação mostra o fim da URL e o tamanho da chave
+  (commit `bc1a5a7`).
+- Para passar URL e chave do Mac ao iPad funcionou a Área de Transferência Universal. Copiar com
+  `pbcopy` **sempre com `LANG=en_US.UTF-8`**, senão os acentos chegam quebrados.
+
+## Próximas ideias, além das do `CLAUDE.md`
+
+- 3 das 7 fotos são verticais (1600×2133) e a tela horizontal mostra só a faixa do meio. Avaliar
+  mostrar a foto inteira com fundo escuro nas laterais.
+- Limitar as permissões do Apps Script a somente leitura (`calendar.readonly`, `drive.readonly`)
+  no `appsscript.json`. Exige nova autorização e nova versão.
 
 ## Fora da forma comum (ainda)
 
