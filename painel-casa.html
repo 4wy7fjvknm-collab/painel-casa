@@ -122,10 +122,10 @@
     <p>Estes dados ficam salvos só neste aparelho.</p>
 
     <label for="cUrl">URL do Apps Script (termina em /exec)</label>
-    <input id="cUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+    <input id="cUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cole aqui a URL que termina em /exec">
 
     <label for="cKey">Chave secreta (a mesma do script)</label>
-    <input id="cKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <input id="cKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cole aqui a chave">
 
     <label for="cCidade">Cidade (para a previsão)</label>
     <input id="cCidade" type="text">
@@ -423,8 +423,9 @@
     novo.fotoSeg = parseInt($('cFotoSeg').value, 10) || 60;
     novo.noiteIni = parseInt($('cNoiteIni').value, 10); novo.noiteFim = parseInt($('cNoiteFim').value, 10);
 
-    if (novo.url && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(novo.url)) { msgCfg('A URL precisa começar com https://script.google.com/ e terminar em /exec.'); return false; }
-    if (novo.url && !novo.chave) { msgCfg('Falta a chave secreta.'); return false; }
+    if (!novo.url) { msgCfg('Falta a URL do Apps Script.'); return false; }
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(novo.url)) { msgCfg('A URL precisa começar com https://script.google.com/ e terminar em /exec.'); return false; }
+    if (!novo.chave) { msgCfg('Falta a chave secreta.'); return false; }
 
     // grava e confere lendo de volta; o save() engole erros, então a conferência é que avisa
     save('casa_cfg', novo);
@@ -436,12 +437,12 @@
     // aplica na hora, sem recarregar: no app da Tela de Início do iOS o location.reload()
     // não recarregou a página (visto no iPad mini 4, iOS 15.8, em 27/11/2026)
     cfg = novo;
-    msgCfg('Salvo.', true);
+    msgCfg('Salvo: URL …' + novo.url.slice(-12) + ' e chave com ' + novo.chave.length + ' caracteres.', true);
     ultAgenda = 0; ultClima = 0; ultFoto = 0; fila = []; pos = 0;
     setTimeout(function () {
       $('cfg').className = ''; msgCfg('');
       renderAgenda(); atualizarListaFotos(); ciclo();
-    }, 400);
+    }, 1500);
     return false;
   };
 
