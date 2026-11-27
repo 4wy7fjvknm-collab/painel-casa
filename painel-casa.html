@@ -192,6 +192,10 @@
     return cfg.url + (cfg.url.indexOf('?') >= 0 ? '&' : '?') + 'key=' + encodeURIComponent(cfg.chave) + (extra || '');
   }
 
+  // Recarrega navegando para o mesmo endereço com um parâmetro novo, em vez de location.reload(),
+  // que não funcionou no app da Tela de Início do iOS 15. O parâmetro também fura o cache.
+  function recarregar() { location.replace(location.pathname + '?r=' + Date.now()); }
+
   // ---------------- relógio ----------------
   var DIAS_SEM = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -213,7 +217,7 @@
       $('noiteInfo').textContent = clima && clima.current ? Math.round(clima.current.temperature_2m) + '° · ' + cfg.cidade : '';
     }
     // recarrega a página uma vez por dia (3h) para manter o Safari antigo leve
-    if (d.getHours() === 3 && d.getMinutes() === 0 && Date.now() - inicio > 3600000) location.reload();
+    if (d.getHours() === 3 && d.getMinutes() === 0 && Date.now() - inicio > 3600000) recarregar();
   }
 
   // ---------------- previsão do tempo (Open-Meteo) ----------------
@@ -429,9 +433,15 @@
       msgCfg('Não foi possível salvar neste aparelho. Em Ajustes → Safari, desligue "Bloquear Todos os Cookies" e tente de novo.');
       return false;
     }
+    // aplica na hora, sem recarregar: no app da Tela de Início do iOS o location.reload()
+    // não recarregou a página (visto no iPad mini 4, iOS 15.8, em 27/11/2026)
     cfg = novo;
-    msgCfg('Salvo. Recarregando…', true);
-    setTimeout(function () { location.reload(); }, 400);
+    msgCfg('Salvo.', true);
+    ultAgenda = 0; ultClima = 0; ultFoto = 0; fila = []; pos = 0;
+    setTimeout(function () {
+      $('cfg').className = ''; msgCfg('');
+      renderAgenda(); atualizarListaFotos(); ciclo();
+    }, 400);
     return false;
   };
 
